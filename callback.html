@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Shorts uploader: callback</title>
+<body style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5">
+<h1>Shorts uploader</h1>
+<p id="s"></p>
+<p>Код авторизации (скопируйте и вставьте в шаг автоматизации; никому не показывайте):</p>
+<pre id="o" style="white-space:pre-wrap;word-break:break-all">—</pre>
+<p><a href="index.html">Назад</a></p>
+<script>
+var p=new URLSearchParams(location.search),st='';try{st=sessionStorage.getItem('tt_state')||''}catch(e){}
+document.getElementById('o').textContent=p.get('code')||p.get('error_description')||'Нет параметра code';
+document.getElementById('s').textContent=p.get('code')?('Авторизация получена. Права: '+(p.get('scopes')||'—')+'. Проверка state: '+(st&&st===p.get('state')?'совпадает':'НЕ совпадает, не используйте код')):'Авторизация не выполнена.';
+</script>
+</body></html>
